@@ -22,8 +22,6 @@ try:
 except BaseException:
     from urllib import urlencode, quote
 
-import orjson
-
 import v3io.common.helpers
 import v3io.dataplane.kv_array
 import v3io.dataplane.kv_timestamp
@@ -475,7 +473,7 @@ def _resolve_body_and_headers(access_key, headers, body):
     if not isinstance(body, dict):
         return headers, body
 
-    body = orjson.dumps(body)
+    body = v3io.common.helpers.to_json_bytes(body)
     headers["Content-Type"] = "application/json"
 
     return headers, body

@@ -12,9 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
+import json
 import xml.etree.ElementTree
-
-import orjson
 
 import v3io.dataplane.transport
 
@@ -48,7 +47,7 @@ class Response(object):
                 # TODO: It's expensive to always try to parse as JSON first. Better
                 #       use headers or a heuristic to decide the format.
                 try:
-                    parsed_output = orjson.loads(self.body)
+                    parsed_output = json.loads(self.body)
                 except Exception:
                     parsed_output = xml.etree.ElementTree.fromstring(self.body)
             except Exception:
