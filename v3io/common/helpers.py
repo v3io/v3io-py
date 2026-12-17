@@ -12,6 +12,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
+import json
+
+
+def to_json_bytes(obj):
+    """Serialize obj to compact UTF-8 encoded JSON bytes"""
+    return json.dumps(obj, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+
+
 def url_join(base, *parts):
     result = base
 
